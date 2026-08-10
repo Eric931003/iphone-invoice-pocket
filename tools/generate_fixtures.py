@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import time
 from decimal import Decimal
 from pathlib import Path
 
@@ -67,7 +68,7 @@ def draw_receipt(case, low_quality=False):
 
 def write_text_pdf(case, path):
     pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
-    document = canvas.Canvas(str(path), pagesize=(595, 842))
+    document = canvas.Canvas(str(path), pagesize=(595, 842), invariant=1)
     document.setFont("STSong-Light", 22)
     document.drawString(72, 760, "电子票据测试样本")
     document.setFont("STSong-Light", 14)
@@ -91,7 +92,13 @@ def generate(output):
         else:
             image = draw_receipt(case, low_quality=case["variant"] == "missing_merchant")
             if destination.suffix == ".pdf":
-                image.save(destination, "PDF", resolution=144.0)
+                image.save(
+                    destination,
+                    "PDF",
+                    resolution=144.0,
+                    creationDate=time.gmtime(0),
+                    modDate=time.gmtime(0),
+                )
             elif destination.suffix == ".jpg":
                 image.save(destination, "JPEG", quality=58 if case["variant"] == "missing_merchant" else 88)
             else:

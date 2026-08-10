@@ -13,6 +13,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FixtureGeneratorTests(unittest.TestCase):
+    def test_generates_byte_identical_committed_fixtures(self):
+        with tempfile.TemporaryDirectory() as first_tmp, tempfile.TemporaryDirectory() as second_tmp:
+            outputs = [Path(first_tmp), Path(second_tmp)]
+            for output in outputs:
+                subprocess.run(
+                    [sys.executable, str(ROOT / "tools/generate_fixtures.py"), "--output", str(output)],
+                    check=True,
+                )
+
+            committed = ROOT / "fixtures"
+            first_manifest = (outputs[0] / "manifest.json").read_bytes()
+            self.assertEqual(first_manifest, (outputs[1] / "manifest.json").read_bytes())
+            self.assertEqual(first_manifest, (committed / "manifest.json").read_bytes())
+            for case in json.loads(first_manifest)["cases"]:
+                source = case["source"]
+                first = (outputs[0] / "generated" / source).read_bytes()
+                self.assertEqual(first, (outputs[1] / "generated" / source).read_bytes(), source)
+                self.assertEqual(first, (committed / "generated" / source).read_bytes(), source)
+
     def test_generates_twenty_valid_contract_entries(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)

@@ -12,7 +12,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "青禾商店1",
-      "sha256": "098d3b98311a436d5787ffaf92ca416c935d8d32f78dd16963a1ceb3b53cb8f7"
+      "sha256": "3e02600808e6fcab9125e7650009412048d908740a372e81aa2429b18af1a0d8"
     },
     {
       "id": "02-text-pdf",
@@ -25,7 +25,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "青禾商店2",
-      "sha256": "a561fc54a1257eb2a42c859529a1cb939ee2f513f8e9bc18d36488eb2a62edda"
+      "sha256": "d22fa5e8745327a6e28230af9d3750b49c07903f501cad783252cd16d591a1fc"
     },
     {
       "id": "03-text-pdf",
@@ -38,7 +38,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "青禾商店3",
-      "sha256": "26e5aa8f5f6f531f8163a79a11fb180b6bda1da6c9a3b8fa05938cf78b7753f6"
+      "sha256": "06b90c17f06068087c119aba79a2b083f48fb9d091435b5d8ed4829ca5c7c563"
     },
     {
       "id": "04-text-pdf",
@@ -51,7 +51,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "青禾商店4",
-      "sha256": "f7486c4135e9ea02cbe4557590efb0f2e0e34a7ec5509dae75a67c75e591b513"
+      "sha256": "7e39c2176b5fac6302544d6689a2c62ea937c92079dc9d3d1437a328df3acf3f"
     },
     {
       "id": "05-text-pdf",
@@ -64,7 +64,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "青禾商店5",
-      "sha256": "4e3a684b911e330f5b4a0b66ed46dc67412b7c00213afac584eca0a147ee11d2"
+      "sha256": "0319cd240fa3263723b4a5c0cd1e06b9951a20b808c2d6a6add805fcca51d8ff"
     },
     {
       "id": "06-scanned-pdf",
@@ -77,7 +77,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "云朵餐厅6",
-      "sha256": "e083a5d79db19fcc5f7c44f02bf1ca48780288ba79e63d436a0f8c4b70b9dd5b"
+      "sha256": "e53599edb06ba07006610f63ddcef39f58a8089b69f010ff5f20c0074ecca85d"
     },
     {
       "id": "07-scanned-pdf",
@@ -90,7 +90,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "云朵餐厅7",
-      "sha256": "d21ebcca26f852451111edf18d1c13d64fabea0e534855061c5d5d5bd2a82777"
+      "sha256": "ceec103de28cb0554a061302218e2ae949ea39075f550d6938b2e015e8c24010"
     },
     {
       "id": "08-scanned-pdf",
@@ -103,7 +103,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "云朵餐厅8",
-      "sha256": "5672e1c4e2d0aded51d50fb4ca673b50b6f7e66427c02b1cb2ec569391d7d8b2"
+      "sha256": "d59e986f04641f0c8e92c9cf25ce6512254de6c402851603def76b2798432aaf"
     },
     {
       "id": "09-scanned-pdf",
@@ -116,7 +116,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "云朵餐厅9",
-      "sha256": "4d6f03347fa3fa0f61461b29c4e7664582e1c0491eb9c3466688f8861af19029"
+      "sha256": "946969d91a42a58f891c50cccebc816c47951244c6e8633d6e527a0eea205c8b"
     },
     {
       "id": "10-scanned-pdf",
@@ -129,7 +129,7 @@
       "expected_status": "archive",
       "variant": "normal",
       "csv_merchant": "云朵餐厅10",
-      "sha256": "a846aafd4334aeb4cb1b952e0d632cb3387c27044e9b1dbffdbfddc9f1bb3e6d"
+      "sha256": "9adebbfabc75541bbcfa34e2d3c754f951b71d1aabb3e853b556af15400f4f78"
     },
     {
       "id": "11-image",
