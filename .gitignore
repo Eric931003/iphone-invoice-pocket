@@ -1,4 +1,7 @@
 .DS_Store
 .superpowers/
 work/
+.venv/
+__pycache__/
+*.pyc
 .worktrees/
