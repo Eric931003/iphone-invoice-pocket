@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "票夹月结",
+  "production_root": "iCloud Drive/Shortcuts/票夹",
+  "actions": [
+    {"id": "choose-year", "type": "choose_year", "output": "year"},
+    {"id": "choose-month", "type": "choose_month", "output": "month"},
+    {"id": "resolve-folder", "type": "resolve_month_folder", "template": "YYYY/MM", "output": "month_folder"},
+    {"id": "find-files", "type": "find_files", "input": "month_folder", "exclude_extensions": ["zip"], "output": "month_files"},
+    {"id": "guard-empty", "type": "stop_if_empty", "message": "没有找到这个月份的票据"},
+    {"id": "make-zip", "type": "make_archive", "name_template": "票夹_YYYY-MM.zip", "output": "month_zip"},
+    {"id": "show-count", "type": "show_file_count", "input": "month_files"},
+    {"id": "share-zip", "type": "share_sheet", "input": "month_zip"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "票夹",
+  "accepted_extensions": ["pdf", "jpg", "png"],
+  "production_root": "iCloud Drive/Shortcuts/票夹",
+  "actions": [
+    {"id": "resolve-input", "type": "resolve_input", "output": "input_files"},
+    {"id": "filter-types", "type": "filter_extensions", "input": "input_files", "output": "supported_files"},
+    {"id": "check-icloud", "type": "check_folder", "path": "iCloud Drive/Shortcuts/票夹"},
+    {"id": "repeat-files", "type": "repeat_each", "input": "supported_files"},
+    {"id": "extract-text", "type": "native_text_extraction", "input": "repeat_item", "fallback": "manual"},
+    {"id": "propose-date", "type": "date_candidate", "input": "extracted_text", "pattern": "20\\d{2}[-/.年]\\d{1,2}[-/.月]\\d{1,2}日?", "output": "date_candidate"},
+    {"id": "confirm-date", "type": "ask_date", "default": "date_candidate", "output": "confirmed_date"},
+    {"id": "propose-merchant", "type": "merchant_candidate", "input": "extracted_text", "pattern": "商家[:：]\\s*([^\\r\\n]+)", "output": "merchant_candidate"},
+    {"id": "confirm-merchant", "type": "ask_text", "default": "merchant_candidate", "output": "confirmed_merchant"},
+    {"id": "propose-amount", "type": "amount_candidate", "currency": "CNY", "input": "extracted_text", "pattern": "(?:金额|合计|价税合计)[:：]?\\s*(?:¥|￥|人民币)?\\s*(\\d+(?:\\.\\d{1,2})?)", "output": "amount_candidate"},
+    {"id": "confirm-amount", "type": "ask_number", "default": "amount_candidate", "output": "confirmed_amount"},
+    {"id": "sanitize-merchant", "type": "replace_illegal_filename_characters", "replacement": "-", "output": "safe_merchant"},
+    {"id": "format-filename", "type": "format_filename", "template": "YYYY-MM-DD_商家_金额.ext", "output": "archive_name"},
+    {"id": "deduplicate-name", "type": "append_numeric_suffix", "start": 2, "output": "unique_archive_name"},
+    {"id": "save-copy", "type": "save_copy", "overwrite": false, "output": "saved_file"},
+    {"id": "escape-csv", "type": "escape_csv", "formula_prefixes": ["=", "+", "-", "@"], "formula_escape": "'", "output": "csv_row"},
+    {"id": "append-csv", "type": "append_monthly_csv", "headers": ["日期", "商家", "金额", "原文件名", "归档文件名", "归档时间"]},
+    {"id": "record-result", "type": "record_item_result", "values": ["success", "skipped", "failed"]},
+    {"id": "batch-summary", "type": "show_batch_summary", "actions": ["open_archive", "done"]}
+  ]
+}
